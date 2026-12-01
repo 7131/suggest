@@ -254,9 +254,8 @@ class Controller {
             element.textContent = candidate;
 
             // set events for each element
-            element.addEventListener("touchstart", this.#tapElement.bind(this), { "passive": false });
-            element.addEventListener("mousedown", this.#tapElement.bind(this));
-            element.addEventListener("mouseover", this.#pointElement.bind(this));
+            element.addEventListener("pointerdown", this.#tapElement.bind(this), { "passive": false });
+            element.addEventListener("pointerenter", this.#pointElement.bind(this));
             this.#elements.push(element);
             this.#suggest.appendChild(element);
         }
@@ -331,21 +330,18 @@ class Controller {
         this.#position = -1;
     }
 
-    // pattern selection process by tap
+    // tap the element
     #tapElement(e) {
-        this.#selectElement(e.currentTarget.textContent);
         e.preventDefault();
+        this.#selectElement(e.currentTarget.textContent);
     }
 
     // point the element
     #pointElement(e) {
-        // get the position after moving
         const index = this.#elements.indexOf(e.currentTarget);
         if (index == this.#position) {
             return;
         }
-
-        // move element
         this.#moveElement(index);
     }
 
